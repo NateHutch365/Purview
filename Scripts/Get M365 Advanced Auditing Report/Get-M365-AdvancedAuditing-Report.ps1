@@ -3,7 +3,7 @@
     Reports per-user enablement of Microsoft 365 Advanced Auditing (Audit Premium).
 
 .DESCRIPTION
-    This script queries Microsoft Graph to enumerate all users in the tenant and
+    This script queries Microsoft Graph to enumerate all member users (guests excluded) in the tenant and
     evaluates whether the Microsoft 365 Advanced Auditing service plan
     (M365_ADVANCED_AUDITING) is:
       - Available to the user via an assigned licence (SKU capability)
@@ -50,7 +50,9 @@ $targetPlan = "M365_ADVANCED_AUDITING"
 # HARD-CODED CSV OUTPUT PATH
 $csvPath = "C:\Temp\M365-AdvancedAuditing-ServicePlan-Report.csv"
 
-$users = Get-MgUser -All -Property "id,displayName,userPrincipalName"
+# Get only Member users (exclude Guests)
+$users = Get-MgUser -All -Property "id,displayName,userPrincipalName,userType" |
+         Where-Object { $_.UserType -eq "Member" }
 
 $report = foreach ($u in $users) {
     $licenseDetails = Get-MgUserLicenseDetail -UserId $u.Id
@@ -78,4 +80,4 @@ $report = foreach ($u in $users) {
 $report | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8
 
 Write-Host "Export complete: $csvPath" -ForegroundColor Green
-Write-Host "Rows written: $($report.Count)"
+Write-Host "Rows written (members only): $($report.Count)"
