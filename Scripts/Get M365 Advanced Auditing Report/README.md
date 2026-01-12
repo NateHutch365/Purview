@@ -50,6 +50,8 @@ The CSV output contains the following key columns:
 | `True`                  | `Disabled`         | Licensed but disabled (misconfiguration) |
 | `False`                 | *(blank)*          | Not licensed for Advanced Auditing       |
 
+<img width="1821" height="325" alt="image" src="https://github.com/user-attachments/assets/07bcf314-c41f-4fca-8270-25231d242b88" />
+
 ---
 
 ## Prerequisites
